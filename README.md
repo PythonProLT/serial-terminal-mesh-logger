@@ -1,0 +1,59 @@
+# Serial terminal with a mesh-friendly live data logger
+
+A fork of [SerialTerminal.com](https://github.com/mmiscool/serialTerminal.com) (by mmiscool, with improvements by ZanzyTHEbar) used with the
+[Human / Animal Trail Counter](https://github.com/PythonProLT/human-animal-counter) to talk to the main micro:bit at 115200 baud and watch every sensor node's data live.
+
+**What this fork adds** (`logger.html`, `logger.js`, opened with the chart button on the main page):
+- a live table per sensor node, plus an **All** tab and a **Raw** tab, each downloadable as CSV (or one CSV per node);
+- **hide mesh hop tags**: the micro:bit mesh prints a route tag under every report, for example `[node1 -> me: 2 hops via node1>k]`. This option (on by default)
+  removes those tags from the lines before they are parsed, so they do not end up in your CSV;
+- optional filtering by a regular expression, delimiter choice, column names and a PC-time column;
+- everything runs offline (no network requests): open `index.html` in Chrome, Edge or Brave, or run `python3 serve.py`.
+
+The original README follows. Licence: ISC, copyright the original author (see `LICENCE.md`).
+
+---
+
+![cereal_terminal](https://user-images.githubusercontent.com/6439772/111710838-dd6a6300-8820-11eb-9083-88e0c25d104e.png)
+
+CerialTerminal bowl logo courtesy of https://github.com/drewgates
+# SerialTerminal.com
+See Video https://www.youtube.com/watch?v=8577GPmvuUQ
+
+![final_60541f2f1fafbe0034b26f70_139554](https://user-images.githubusercontent.com/6439772/111729189-e66d2b80-8844-11eb-9b7b-94de67df4338.gif)
+
+A browser based serial terminal. No plugins. Vanilla javascript. 
+
+I work with 3d printers alot and use a chromebook as my primary device. In the latest verison of chrome a new serial API was exposed allowing javascript web applications to directly connect to serial devices from a web page.
+
+The index.html file contains a bare bones serial terminal with fewer than 150 lines of code between the HTML, CSS and javascript. 
+
+A live version of the serial terminal can be accesed at (https://www.serialterminal.com). Feel free to use it at your pleasure. 
+
+Instructions for use:
+1) Load https://www.serialterminal.com
+2) Set baud speed from drop down.
+3) click connect.
+4) select serial device
+5) Talk to your serial device from the built in serial console.
+
+
+
+Full source here:
+[Source](index.html)
+
+Known to work in Brave, chrome, chromium and edge browsers.
+Will not work in firefox. See this issue for details
+https://github.com/mmiscool/serialTerminal.com/issues/1
+
+Originally created by mmiscool as a simple example. 
+ZanzyTHEbar has made some significant improvements and added a settings page exposing more of the connection settings along with doing an xterm.js implementation under the advanced button. 
+
+
+## Running offline
+Everything is bundled (no CDN or network requests). Either:
+- open `index.html` directly in Chrome, Edge or Brave, or
+- run `python3 serve.py` and visit http://localhost:8000
+
+## Live CSV data logger (`logger.html`)
+Open via the 📊 button on the main page. Shows only comma-separated log lines, as live tables with an **All** tab, one tab per node (created automatically from the node-name field), and a **Raw** tab for checking parsing. Each tab can be downloaded as CSV, or one CSV per node at once.
